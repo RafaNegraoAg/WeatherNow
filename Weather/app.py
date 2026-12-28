@@ -20,7 +20,7 @@ def get_weather():
         }), 400
 
     try:
-        # 1. Encontrar as coordenadas da cidade
+        
         geo_url = "https://geocoding-api.open-meteo.com/v1/search"
 
         geo_response = requests.get(
@@ -47,7 +47,7 @@ def get_weather():
         latitude = place["latitude"]
         longitude = place["longitude"]
 
-        # 2. Consultar o clima atual e a previsão
+        
         weather_url = "https://api.open-meteo.com/v1/forecast"
 
         weather_response = requests.get(
@@ -84,7 +84,7 @@ def get_weather():
         hourly = data["hourly"]
         daily = data["daily"]
 
-        # 3. Retornar os dados para o JavaScript
+        
         return jsonify({
             "city": place["name"],
             "country": place.get("country", ""),
